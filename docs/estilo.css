@@ -63,7 +63,7 @@ p { margin: 0 0 1rem; max-width: 62ch; }
 
 /* Faixa de credenciais */
 .credenciais { background: var(--primaria); color: var(--branco); }
-.credenciais ul { list-style: none; padding: 1.5rem 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; font-size: .95rem; }
+.credenciais ul { list-style: none; margin-block: 0; padding: 1.5rem 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; font-size: .95rem; }
 .credenciais strong { display: block; font: 500 1.25rem/1.3 var(--titulo); }
 
 /* Sobre */
