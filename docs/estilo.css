@@ -50,8 +50,7 @@ p { margin: 0 0 1rem; max-width: 62ch; }
 .menu a { text-decoration: none; padding-block: .4rem; }
 .menu a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .menu-botao { display: none; background: none; border: 1px solid rgba(255, 255, 255, .6); border-radius: var(--raio); padding: .5rem .8rem; font: inherit; color: inherit; cursor: pointer; }
-.botao-topo { padding: .5rem 1rem; border-color: var(--branco); }
-.botao-topo:hover { border-color: var(--branco); }
+.botao-topo { padding: .5rem 1rem; }
 
 /* Abertura */
 .abertura { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
@@ -72,7 +71,7 @@ p { margin: 0 0 1rem; max-width: 62ch; }
 .fala { font: 400 clamp(1.25rem, 2.4vw, 1.6rem)/1.45 var(--titulo); color: var(--vinho); margin-bottom: 1.5rem; }
 
 /* Frases em ondas entre seções */
-.onda { padding-block: clamp(1.75rem, 4vw, 3rem); color: var(--vinho); }
+.onda { padding-block: clamp(3rem, 7vw, 5.5rem); color: var(--vinho); }
 .onda-frase { font: 400 clamp(2.1rem, 5vw, 3.25rem)/1.4 "Sacramento", cursive; text-align: center; max-width: none; margin: 0; }
 .onda svg { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor; font-family: "Sacramento", cursive; }
 .onda.desenhada .onda-frase { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -142,6 +141,24 @@ td { text-align: right; font-variant-numeric: tabular-nums; }
 .anima .surge { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
 .anima .surge.visivel { opacity: 1; transform: none; }
 .anima .girassois.visivel { mix-blend-mode: multiply; }
+
+/* Transições em curva: cada faixa colorida avança sobre a vizinha em forma de onda */
+.credenciais, .bloco-rosa, .rodape { position: relative; --curva: clamp(28px, 5vw, 64px); }
+.credenciais { --cor: var(--primaria); }
+.bloco-rosa { --cor: var(--rosa-claro); }
+.rodape { --cor: var(--vinho); }
+.credenciais::before, .credenciais::after, .bloco-rosa::before, .bloco-rosa::after, .rodape::before {
+  content: ""; position: absolute; left: 0; right: 0; height: var(--curva); z-index: 1; pointer-events: none; background: var(--cor);
+  -webkit-mask: var(--forma) center / 100% 100% no-repeat; mask: var(--forma) center / 100% 100% no-repeat;
+}
+.credenciais::before, .bloco-rosa::before, .rodape::before {
+  bottom: calc(100% - 2px);
+  --forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V55C240 0 480 0 720 40s480 65 720 5v55Z'/%3E%3C/svg%3E");
+}
+.credenciais::after, .bloco-rosa::after {
+  top: calc(100% - 2px);
+  --forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0v45c240 55 480 60 720 20s480-55 720 0V0Z'/%3E%3C/svg%3E");
+}
 
 @media (max-width: 960px) {
   .menu-botao { display: block; }
