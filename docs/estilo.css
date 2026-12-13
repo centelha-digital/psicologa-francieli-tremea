@@ -15,7 +15,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 body { margin: 0; background: var(--fundo); color: var(--texto); font: 400 1.0625rem/1.65 var(--corpo); }
 img { display: block; max-width: 100%; height: auto; }
 figure, blockquote { margin: 0; }
@@ -41,15 +41,17 @@ p { margin: 0 0 1rem; max-width: 62ch; }
 .botao-linha:hover { color: var(--branco); }
 
 /* Topo */
-.topo { position: sticky; top: 0; z-index: 20; background: var(--fundo); border-bottom: 1px solid var(--linha); }
-.topo-linha { display: flex; align-items: center; gap: 1rem; min-height: 72px; }
+.topo { position: sticky; top: 0; z-index: 20; background: rgba(158, 91, 108, .9); color: var(--branco); }
+.topo :focus-visible { outline-color: var(--branco); }
+.topo-linha { display: flex; align-items: center; gap: 1rem; min-height: 82px; }
 .marca { margin-right: auto; }
-.marca img { height: 52px; width: auto; }
+.marca img { height: 62px; width: auto; }
 .menu { display: flex; gap: 1.5rem; }
 .menu a { text-decoration: none; padding-block: .4rem; }
-.menu a:hover { color: var(--primaria); }
-.menu-botao { display: none; background: none; border: 1px solid var(--linha); border-radius: var(--raio); padding: .5rem .8rem; font: inherit; color: inherit; cursor: pointer; }
-.botao-topo { padding: .5rem 1rem; }
+.menu a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.menu-botao { display: none; background: none; border: 1px solid rgba(255, 255, 255, .6); border-radius: var(--raio); padding: .5rem .8rem; font: inherit; color: inherit; cursor: pointer; }
+.botao-topo { padding: .5rem 1rem; border-color: var(--branco); }
+.botao-topo:hover { border-color: var(--branco); }
 
 /* Abertura */
 .abertura { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
@@ -68,6 +70,13 @@ p { margin: 0 0 1rem; max-width: 62ch; }
 .dupla { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .dupla img { border-radius: var(--raio); width: 100%; }
 .fala { font: 400 clamp(1.25rem, 2.4vw, 1.6rem)/1.45 var(--titulo); color: var(--vinho); margin-bottom: 1.5rem; }
+
+/* Frases em ondas entre seções */
+.onda { padding-block: clamp(1.75rem, 4vw, 3rem); color: var(--vinho); }
+.onda-frase { font: 400 clamp(2.1rem, 5vw, 3.25rem)/1.4 "Sacramento", cursive; text-align: center; max-width: none; margin: 0; }
+.onda svg { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor; font-family: "Sacramento", cursive; }
+.onda.desenhada .onda-frase { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.consultorio + .onda { padding-top: 0; }
 
 /* Atendimentos: linhas, não cartões */
 .servicos { list-style: none; margin: 0; padding: 0; }
@@ -136,7 +145,7 @@ td { text-align: right; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 960px) {
   .menu-botao { display: block; }
-  .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; background: var(--fundo); border-bottom: 1px solid var(--linha); padding: .5rem 1.25rem 1rem; }
+  .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; background: var(--primaria); padding: .5rem 1.25rem 1rem; }
   .menu.aberto { display: flex; }
   .menu a { padding-block: .7rem; }
   .botao-topo { order: -1; }
@@ -157,7 +166,7 @@ td { text-align: right; font-variant-numeric: tabular-nums; }
   .depoimentos { columns: 1; }
   .chamada-grade { grid-template-columns: 1fr; gap: 2rem; }
   .botao-topo { display: none; }
-  .marca img { height: 46px; }
+  .marca img { height: 55px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
