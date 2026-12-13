@@ -52,11 +52,12 @@ p { margin: 0 0 1rem; max-width: 62ch; }
 .botao-topo { padding: .5rem 1rem; }
 
 /* Abertura */
-.abertura { padding-block: clamp(2rem, 5vw, 4.5rem); }
+.abertura { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
 .abertura-grade { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .abertura h1 { color: var(--vinho); margin-bottom: 1.25rem; }
 .apoio { font-size: 1.2rem; max-width: 34ch; margin-bottom: 1.75rem; }
-.abertura-foto img { width: 100%; max-height: calc(100svh - 150px); object-fit: cover; object-position: 50% 20%; border-radius: var(--raio); }
+.abertura-foto { align-self: end; }
+.abertura-foto img { width: auto; max-height: min(720px, calc(100svh - 110px)); margin-inline: auto; }
 
 /* Faixa de credenciais */
 .credenciais { background: var(--primaria); color: var(--branco); }
@@ -146,7 +147,7 @@ td { text-align: right; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 720px) {
   .abertura-grade, .dupla, .onde { grid-template-columns: 1fr; }
-  .abertura-foto img { max-height: none; aspect-ratio: 4 / 5; }
+  .abertura-foto img { width: 100%; max-width: 460px; max-height: none; }
   .credenciais ul { grid-template-columns: 1fr 1fr; }
   .servicos li { grid-template-columns: 2.25rem 1fr; gap: .35rem 1rem; }
   .servicos p { grid-column: 2; }
